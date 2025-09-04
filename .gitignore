@@ -1,0 +1,28 @@
+# Build files
+*.o
+*.exe
+*.dll
+build/
+obj/
+bin/
+
+# WAD files (large game data)
+*.wad
+
+# Temporary files
+*.tmp
+*.log
+*.cfg
+.savegame/
+
+# Archives
+*.zip
+*.tar.gz
+
+# IDE files
+.vscode/
+*.vcxproj.user
+
+# OS files
+Thumbs.db
+.DS_Store

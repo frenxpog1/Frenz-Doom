@@ -1,0 +1,8 @@
+@ECHO OFF
+DEICE
+IF ERRORLEVEL == 1 GOTO END
+doom1_0.EXE
+DEL doom1_0.EXE
+setup
+:END
+
