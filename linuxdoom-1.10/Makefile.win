@@ -1,0 +1,106 @@
+################################################################
+#
+# Windows MinGW Makefile for DOOM
+# 
+################################################################
+
+CC = gcc
+CFLAGS = -g -Wall -DNORMALUNIX -DWINDOWS -std=c99 -Wno-unused-variable -Wno-unused-parameter
+LDFLAGS = -Wl,--stack,8388608
+LIBS = -lgdi32 -luser32 -lkernel32 -lwinmm
+
+# subdirectory for objects
+O = linux
+
+# Windows-specific source files
+WIN_OBJS = $(O)/i_system_win.o $(O)/i_video_win.o $(O)/i_sound_win.o $(O)/i_net_win.o
+
+# Core DOOM object files (excluding Linux-specific ones)
+OBJS =				\
+		$(O)/doomdef.o		\
+		$(O)/doomstat.o		\
+		$(O)/dstrings.o		\
+		$(WIN_OBJS)		\
+		$(O)/tables.o			\
+		$(O)/f_finale.o		\
+		$(O)/f_wipe.o 		\
+		$(O)/d_main.o			\
+		$(O)/d_net.o			\
+		$(O)/d_items.o		\
+		$(O)/g_game.o			\
+		$(O)/m_menu.o			\
+		$(O)/m_misc.o			\
+		$(O)/m_argv.o  		\
+		$(O)/m_bbox.o			\
+		$(O)/m_fixed.o		\
+		$(O)/m_swap.o			\
+		$(O)/m_cheat.o		\
+		$(O)/m_random.o		\
+		$(O)/am_map.o			\
+		$(O)/p_ceilng.o		\
+		$(O)/p_doors.o		\
+		$(O)/p_enemy.o		\
+		$(O)/p_floor.o		\
+		$(O)/p_inter.o		\
+		$(O)/p_lights.o		\
+		$(O)/p_map.o			\
+		$(O)/p_maputl.o		\
+		$(O)/p_plats.o		\
+		$(O)/p_pspr.o			\
+		$(O)/p_setup.o		\
+		$(O)/p_sight.o		\
+		$(O)/p_spec.o			\
+		$(O)/p_switch.o		\
+		$(O)/p_mobj.o			\
+		$(O)/p_telept.o		\
+		$(O)/p_tick.o			\
+		$(O)/p_saveg.o		\
+		$(O)/p_user.o			\
+		$(O)/r_bsp.o			\
+		$(O)/r_data.o			\
+		$(O)/r_draw.o			\
+		$(O)/r_main.o			\
+		$(O)/r_plane.o		\
+		$(O)/r_segs.o			\
+		$(O)/r_sky.o			\
+		$(O)/r_things.o		\
+		$(O)/w_wad.o			\
+		$(O)/wi_stuff.o		\
+		$(O)/v_video.o		\
+		$(O)/st_lib.o			\
+		$(O)/st_stuff.o		\
+		$(O)/hu_stuff.o		\
+		$(O)/hu_lib.o			\
+		$(O)/s_sound.o		\
+		$(O)/z_zone.o			\
+		$(O)/info.o				\
+		$(O)/sounds.o
+
+all: $(O)/doom.exe
+
+clean:
+	if exist $(O)\*.o del $(O)\*.o
+	if exist $(O)\doom.exe del $(O)\doom.exe
+
+$(O)/doom.exe: $(OBJS) $(O)/i_main.o
+	$(CC) $(CFLAGS) $(LDFLAGS) $(OBJS) $(O)/i_main.o \
+	-o $(O)/doom.exe $(LIBS)
+
+# Windows-specific object files
+$(O)/i_system_win.o: i_system_win.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(O)/i_video_win.o: i_video_win.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(O)/i_sound_win.o: i_sound_win.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(O)/i_net_win.o: i_net_win.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# Generic object files
+$(O)/%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+.PHONY: all clean
